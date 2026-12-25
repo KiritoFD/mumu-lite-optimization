@@ -1,0 +1,16 @@
+MuMu importable exports (2026-12-26)
+
+1) Optimized Lite candidate (index 3, 3GB, enhanced MAA config, disabled preinstalled bloat)
+   local:  G:\MuMuLite\backup\lite_export\MuMuPlayer-15.0-3-lite-3GB.mumudata
+   size:   19318758244 bytes (17.99 GiB)
+   sha256: 9CBE6764A08EB07BAEEC7868B4C0073A5079963573FA34BF8825C84E431CBABB
+   format: 7z (LZMA2), verified by 7za t: Everything is Ok
+   contents: data.vdi (26491894272 B), configs/vm_config.json (memory 3.000000, 2560x1440, 360dpi), configs/customer_config.json (memory_optimization=1), configs/shell_config.json (Vulkan, 60fps), backup_vm.json, boot_screenshot.png
+   remote:  Baidu Netdisk /MuMuLite/backup_20261226/MuMuPlayer-15.0-3-lite-3GB.mumudata (uploaded 2026-12-26 03:08:01, verified 19318758244 B)
+
+2) Original instance backup (index 0, 4GB, before optimization)
+   local:  G:\MuMuLite\backup\original_export\MuMuPlayer-15.0-0-original.mumudata
+   size:   19243129293 bytes (17.92 GiB)
+   sha256: FA02BA16D296BF5F2A25FB2FB9221F7D622D3014DF41E27FDE8781F008BCEA39
+   format: 7z (LZMA2), verified by 7za t: Everything is Ok
+   remote:  Baidu Netdisk /MuMuLite/backup_20261226/MuMuPlayer-15.0-0-original.mumudata (upload in progress)
