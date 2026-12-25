@@ -41,3 +41,12 @@ Guest `MemTotal = 2,033,980 KB`（约 1.94 GiB），稳定态：
 - 轻量日常/挂机、能接受约 0.75 GB swap：保持 2 GB。
 - 需要更稳的战斗/肉鸽/长时间运行：切 3 GB：
   `J:\MuMuPlayer\nx_main\mumu-cli.exe setting --vmindex 3 --key performance_mem.custom --value 3.000000`
+
+## 最终档位更新（用户要求：切回 3 GB，避免硬限制逼系统 SWAP）
+
+- 已关闭候选并设置 `performance_mem.custom=3.000000` 后重启；`memory_optimization=1` 保持开启。
+- 3 GB 实测（主界面）：`MemTotal=3,063,100 KB`，`MemAvailable=518,204–529,468 KB`，`SwapTotal=8,388,604 KB`、`SwapFree=8,388,604 KB`（**Swap 使用 0**），`/proc/swaps` 无换出活动；`ota.vdi` 回到 6,291,456 B。
+- 游戏主进程 PSS 1,699,506 KB / RSS 1,784,136 KB；MAA 主界面 3 次匹配、截图 20 ms、2560×1440、0 crash；冷启动 69.41 s。
+- Host `MuMuNxDevice` Private 4,148.7 MB（原始 5,406.7 MB，约省 1.26 GB）；MuMu 进程组 Private 4,555.9 MB（原始 5,827.3 MB，约省 1.27 GB）；`MuMuNxDevice` WS 3,372.4 MB。
+- 3 GB 空闲 20 秒磁盘采样：Guest sdb2（swap）读写 0 KB/s；`/data` 读 292 KB/s、写 12 KB/s；Host MuMuNxDevice 写 12.5 KB/s（读 1.65 MB/s 为采样时加载活动）。不再持续写 swap。
+- 结论：最终保留 3 GB + 已禁用预装服务 + MuMu 内存优化；2 GB 仅作为已实测的激进档位记录（依赖 0.75 GB swap，不推荐日常）。

@@ -8,23 +8,23 @@
 
 | 项目 | 原始基线 | Lite 候选（当前保留实例） |
 |---|---|---|
-| 实例 | index 0，4 GB | index 3 `mumu-lite-candidate`，**2 GB**（3 GB 可回退） |
+| 实例 | index 0，4 GB | index 3 `mumu-lite-candidate`，**3 GB（最终，无 swap）** |
 | 分辨率/帧率/渲染 | 2560×1440 / 60 FPS / Vulkan | 不变 |
 | 游戏 ABI | `primaryCpuAbi=arm64-v8a` | 不变 |
 | Native Bridge | `ro.dalvik.vm.native.bridge=libnb.so` → `libhoudini.so`（ARM64 only） | 保留（无可删冗余项） |
-| Guest MemTotal | 4,026,920 KB | 2,033,980 KB |
-| Host `MuMuNxDevice` Private Bytes | 5,406.7 MB | 3,127.8 MB（约 −2.28 GB） |
-| Host MuMu 进程组 Private Bytes | 5,827.3 MB | 3,521.6 MB（约 −2.31 GB） |
+| Guest MemTotal | 4,026,920 KB | 3,063,100 KB（Swap 使用 0） |
+| Host `MuMuNxDevice` Private Bytes | 5,406.7 MB | 4,148.7 MB（约 −1.26 GB） |
+| Host MuMu 进程组 Private Bytes | 5,827.3 MB | 4,555.9 MB（约 −1.27 GB） |
 | MAA 截图 | ADB RawWithGzip ~405 ms | MuMu 截图增强 `MumuExtras` 18–32 ms |
 | MAA 触控 | MaaTouch | MuMu 触控增强 `MumuExtras`（ready） |
-| 冷启动（MAA StartUp） | 克隆对照 56–63 s | 64.98 s（2 GB） |
+| 冷启动（MAA StartUp） | 克隆对照 56–63 s | 69.41 s（3 GB） |
 | 游戏崩溃/OOM | 无 | 0 crash |
 
 其他发现：
 
 - 明日方舟 2.8.01 的单个 `base.apk` 只有 `arm64-v8a`（26 个 `.so`）和 `armeabi-v7a`（25 个 `.so`），**没有 x86/x86_64 原生库**，因此必须走 ARM64 Native Bridge；系统也只装了 ARM64 Houdini，无 ARM32 转译可删。
 - MuMu 6.8 内存允许值为离散档位（0.75/1/1.5/1.75/2/3/4/5…），**不支持 2.5 GB**。
-- 2 GB 档稳定态约使用 0.75 GB 磁盘 swap（`/dev/block/sdb2`）、`MemAvailable` 约 235–278 MB；若战斗/肉鸽重负载卡顿，回退 3 GB：`mumu-cli setting --vmindex 3 --key performance_mem.custom --value 3.000000`。
+- 2 GB 档实测约使用 0.75 GB 磁盘 swap（`/dev/block/sdb2`）、`ota.vdi` 增长到约 815 MB；按用户要求已切回 **3 GB 最终档**：Swap 使用 0、`ota.vdi` 6.3 MB、`MemAvailable` 约 520 MB、`MuMuNxDevice` Private 约 4,149 MB，避免硬限制逼系统 swap。
 - `VBoxManage modifymedium --compact` 在本机 MuMu 7.2.4 fork 上失败（`VERR_FILE_IO_ERROR`，副本触发 VBoxSVC `RPC_S_SERVER_UNAVAILABLE`）；shell 无权限 `fstrim /data`，VDI 未缩小。
 - 图形 API：Host 使用 Vulkan，游戏实际创建 GLES 上下文（`createdGlesContext=1, createdVulkanDevice=0`）。图形 API 主要影响 GPU 显存/CPU/兼容性，对 Guest RAM 影响很小，保持 Vulkan。
 - 按用户要求，原始 index 0、Android 12 index 1、baseline clone index 2 已删除；备份保留在 `G:\MuMuLite\backup`（冷备份 26.5 GiB + `.mumudata` 19.2 GB + APK/外部资源 19.7 GB）。
