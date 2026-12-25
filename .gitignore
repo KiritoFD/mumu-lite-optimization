@@ -1,0 +1,21 @@
+# Only small deliverables; never commit VDI/APK/game data/logs/screenshots/secrets
+backup/
+clones/
+work/
+maa/MAA/
+maa/maa-cli/
+maa/data/
+maa/cache/
+maa/logs/
+maa/MaaFramework/
+tools/
+dist/
+*.vdi
+*.mumudata
+*.apk
+*.png
+*.log
+*.zip
+*.7z
+*.csv.tmp
+.env

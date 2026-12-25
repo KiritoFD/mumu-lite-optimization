@@ -1,0 +1,97 @@
+UUID:           370df737-4065-fcbc-0002-000000000000
+Parent UUID:    base
+State:          locked write
+Type:           normal (base)
+Location:       J:\MuMuPlayer\vms\MuMuPlayer-15.0-0\data.vdi
+Storage format: VDI
+Format variant: dynamic default
+Capacity:       953749 MBytes
+Size on disk:   25185 MBytes
+Encryption:     disabled
+Property:       AllocationBlockSize=1048576
+In use by VMs:  MuMuPlayer-15.0-0 (UUID: 370df737-4065-fcbc-1000-000000000000)
+
+=== J:\MuMuPlayer\nx_device\15.0\vms\MuMuPlayer-15.0-base\system.vdi
+UUID:           370df737-4065-fcbc-0000-100000000000
+Parent UUID:    base
+State:          locked read
+Type:           readonly
+Location:       J:\MuMuPlayer\nx_device\15.0\vms\MuMuPlayer-15.0-base\system.vdi
+Storage format: VDI
+Format variant: dynamic default
+Capacity:       2366 MBytes
+Size on disk:   1809 MBytes
+Encryption:     disabled
+Property:       AllocationBlockSize=1048576
+In use by VMs:  MuMuPlayer-15.0-0 (UUID: 370df737-4065-fcbc-1000-000000000000)
+
+=== J:\MuMuPlayer\nx_device\15.0\vms\MuMuPlayer-15.0-base\data.vdi
+UUID:           c3a955bd-5b4d-4c9d-a955-22001402c603
+Parent UUID:    base
+State:          created
+Type:           normal (base)
+Location:       J:\MuMuPlayer\nx_device\15.0\vms\MuMuPlayer-15.0-base\data.vdi
+Storage format: VDI
+Format variant: dynamic default
+Capacity:       953749 MBytes
+Size on disk:   90 MBytes
+Encryption:     disabled
+Property:       AllocationBlockSize=1048576
+
+=== J:\MuMuPlayer\nx_device\15.0\vms\MuMuPlayer-15.0-base\data-lite.vdi
+UUID:           46600cf6-e2ec-4b32-81f7-f4b9c7b376e0
+Parent UUID:    base
+State:          created
+Type:           normal (base)
+Location:       J:\MuMuPlayer\nx_device\15.0\vms\MuMuPlayer-15.0-base\data-lite.vdi
+Storage format: VDI
+Format variant: dynamic default
+Capacity:       953749 MBytes
+Size on disk:   17 MBytes
+Encryption:     disabled
+Property:       AllocationBlockSize=1048576
+
+=== J:\MuMuPlayer\vms\MuMuPlayer-15.0-0\ota.vdi
+UUID:           370df737-4065-fcbc-0001-000000000000
+Parent UUID:    base
+State:          locked write
+Type:           normal (base)
+Location:       J:\MuMuPlayer\vms\MuMuPlayer-15.0-0\ota.vdi
+Storage format: VDI
+Format variant: dynamic default
+Capacity:       8259 MBytes
+Size on disk:   6 MBytes
+Encryption:     disabled
+Property:       AllocationBlockSize=1048576
+In use by VMs:  MuMuPlayer-15.0-0 (UUID: 370df737-4065-fcbc-1000-000000000000)
+
+=== J:\MuMuPlayer\vms\MuMuPlayer-15.0-2\data.vdi
+UUID:           370df737-4065-fcbc-0002-000000000002
+Parent UUID:    base
+State:          created
+Type:           normal (base)
+Location:       J:\MuMuPlayer\vms\MuMuPlayer-15.0-2\data.vdi
+Storage format: VDI
+Format variant: dynamic default
+Capacity:       953749 MBytes
+Size on disk:   25187 MBytes
+Encryption:     disabled
+Property:       AllocationBlockSize=1048576
+FileLength=26411153920
+
+=== J:\MuMuPlayer\vms\MuMuPlayer-15.0-3\data.vdi
+UUID:           370df737-4065-fcbc-0002-000000000003
+Parent UUID:    base
+State:          locked write
+Type:           normal (base)
+Location:       J:\MuMuPlayer\vms\MuMuPlayer-15.0-3\data.vdi
+Storage format: VDI
+Format variant: dynamic default
+Capacity:       953749 MBytes
+Size on disk:   25190 MBytes
+Encryption:     disabled
+Property:       AllocationBlockSize=1048576
+In use by VMs:  MuMuPlayer-15.0-3 (UUID: 370df737-4065-fcbc-1000-000000000003)
+FileLength=26414299648
+
+=== compact attempt clone3: VBoxManage modifymedium --compact => VERR_FILE_IO_ERROR / RPC_S_SERVER_UNAVAILABLE (VBoxSVC crash); fstrim as shell denied (can't open /data)
