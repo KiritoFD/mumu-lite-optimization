@@ -13,4 +13,5 @@ MuMu importable exports (2026-12-26)
    size:   19243129293 bytes (17.92 GiB)
    sha256: FA02BA16D296BF5F2A25FB2FB9221F7D622D3014DF41E27FDE8781F008BCEA39
    format: 7z (LZMA2), verified by 7za t: Everything is Ok
-   remote:  Baidu Netdisk /MuMuLite/backup_20261226/MuMuPlayer-15.0-0-original.mumudata (upload in progress)
+   remote:  Baidu Netdisk /MuMuLite/backup_20261226/MuMuPlayer-15.0-0-original.mumudata (uploaded 2026-12-26, verified 19243129293 B)
+
