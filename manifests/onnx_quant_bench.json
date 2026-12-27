@@ -1,0 +1,86 @@
+[
+  {
+    "model": "PaddleOCR_det",
+    "fp32_bytes": 9962541,
+    "fp32_ms_median": 60.43,
+    "fp32_ms_min": 47.97,
+    "int8_bytes": 2707044,
+    "int8_ms_median": 594.77,
+    "int8_ms_min": 567.1,
+    "cosine": 0.48261,
+    "max_abs_diff": 0.4602,
+    "speedup": 0.1
+  },
+  {
+    "model": "PaddleOCR_rec",
+    "fp32_bytes": 21224756,
+    "fp32_ms_median": 7.82,
+    "fp32_ms_min": 7.09,
+    "int8_bytes": 5578893,
+    "int8_ms_median": 107.26,
+    "int8_ms_min": 104.87,
+    "cosine": 0.98872,
+    "max_abs_diff": 0.6435,
+    "speedup": 0.07
+  },
+  {
+    "model": "PaddleCharOCR_rec",
+    "fp32_bytes": 12117105,
+    "fp32_ms_median": 8.82,
+    "fp32_ms_min": 7.71,
+    "int8_bytes": 3214033,
+    "int8_ms_median": 26.3,
+    "int8_ms_min": 25.15,
+    "cosine": 0.9997,
+    "max_abs_diff": 0.037,
+    "speedup": 0.34
+  },
+  {
+    "model": "operators_det",
+    "fp32_bytes": 12238074,
+    "fp32_ms_median": 26.99,
+    "fp32_ms_min": 25.17,
+    "int8_bytes": 3344045,
+    "int8_ms_median": 405.82,
+    "int8_ms_min": 398.07,
+    "cosine": 0.99992,
+    "max_abs_diff": 23.8027,
+    "speedup": 0.07
+  },
+  {
+    "model": "skill_ready_cls",
+    "fp32_bytes": 9962074,
+    "fp32_ms_median": 0.27,
+    "fp32_ms_min": 0.27,
+    "int8_bytes": 2645847,
+    "int8_ms_median": 3.96,
+    "int8_ms_min": 3.63,
+    "cosine": -0.29178,
+    "max_abs_diff": 11.817,
+    "speedup": 0.07
+  },
+  {
+    "model": "deploy_direction_cls",
+    "fp32_bytes": 18896694,
+    "fp32_ms_median": 33.2,
+    "fp32_ms_min": 31.34,
+    "int8_bytes": 4734500,
+    "int8_ms_median": 556.1,
+    "int8_ms_min": 552.25,
+    "cosine": 0.98246,
+    "max_abs_diff": 1.5468,
+    "speedup": 0.06
+  },
+  {
+    "model": "BlackFlow_corridor_net",
+    "fp32_bytes": 3437161,
+    "fp32_ms_median": 1.24,
+    "fp32_ms_min": 1.14,
+    "int8_bytes": 920294,
+    "int8_ms_median": 24.97,
+    "int8_ms_min": 24.14,
+    "cosine": 1.0,
+    "max_abs_diff": 0.0027,
+    "speedup": 0.05
+  }
+]

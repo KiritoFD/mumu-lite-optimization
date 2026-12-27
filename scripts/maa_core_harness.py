@@ -55,6 +55,8 @@ core.AsstRunning.argtypes = [ctypes.c_void_p]
 core.AsstRunning.restype = ctypes.c_uint8
 core.AsstGetVersion.argtypes = []
 core.AsstGetVersion.restype = ctypes.c_char_p
+core.AsstSetStaticOption.argtypes = [ctypes.c_int32, ctypes.c_char_p]
+core.AsstSetStaticOption.restype = ctypes.c_uint8
 
 MSG_NAMES = {
     0: "InternalError", 1: "InitFailed", 2: "ConnectionInfo", 3: "AllTasksCompleted",
@@ -111,8 +113,14 @@ class Harness:
         elif msg == 10000:
             self.task_results.append({"taskchain": data.get("taskchain"), "status": "error"})
 
-    def init(self, extras_name=None, extras_json=None):
+    def init(self, extras_name=None, extras_json=None, gpu_ocr=None, cpu_ocr=False):
         ok_user = core.AsstSetUserDir(MAA_ROOT.encode("utf-8"))
+        if gpu_ocr:
+            ok_opt = core.AsstSetStaticOption(2, gpu_ocr.encode("utf-8"))
+            print(f"static_option gpu_ocr={gpu_ocr} ok={ok_opt}")
+        elif cpu_ocr:
+            ok_opt = core.AsstSetStaticOption(1, b"")
+            print(f"static_option cpu_ocr ok={ok_opt}")
         ok_res = core.AsstLoadResource(MAA_ROOT.encode("utf-8"))
         print(f"set_user_dir={ok_user} load_resource={ok_res} version={core.AsstGetVersion().decode()}")
         if extras_name and extras_json:
@@ -196,6 +204,8 @@ def main():
     ap.add_argument("--start-game", action="store_true")
     ap.add_argument("--event-log", default=r"G:\MuMuLite\work\maa_harness_events.jsonl")
     ap.add_argument("--timeout", type=int, default=240)
+    ap.add_argument("--gpu-ocr", default=None, help="e.g. directml:0, webgpu:0, 0")
+    ap.add_argument("--cpu-ocr", action="store_true")
     args = ap.parse_args()
 
     extras_name = None
@@ -211,7 +221,7 @@ def main():
 
     h = Harness(args.event_log)
     try:
-        h.init(extras_name, extras_json)
+        h.init(extras_name, extras_json, gpu_ocr=args.gpu_ocr, cpu_ocr=args.cpu_ocr)
         if not h.connect(args.address, "MuMuEmulator12", touch_mode):
             return 2
         if args.screenshot_out:
