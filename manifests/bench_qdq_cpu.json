@@ -1,0 +1,184 @@
+[
+  {
+    "runtime": "cpu",
+    "device_id": 0,
+    "model": "PaddleOCR_det",
+    "fp32_ms": 86.74,
+    "fp32_min": 70.187,
+    "fp32_providers": [
+      "CPUExecutionProvider"
+    ],
+    "qdq_ms": 123.217,
+    "qdq_min": 109.23,
+    "qdq_cosine": 0.29375,
+    "qdq_max_abs": 0.0653,
+    "qdq_speedup": 0.7,
+    "qdq_providers": [
+      "CPUExecutionProvider"
+    ],
+    "dyn_ms": 766.009,
+    "dyn_min": 711.958,
+    "dyn_cosine": 0.79547,
+    "dyn_max_abs": 0.0647,
+    "dyn_speedup": 0.11,
+    "dyn_providers": [
+      "CPUExecutionProvider"
+    ]
+  },
+  {
+    "runtime": "cpu",
+    "device_id": 0,
+    "model": "PaddleOCR_rec",
+    "fp32_ms": 11.567,
+    "fp32_min": 10.023,
+    "fp32_providers": [
+      "CPUExecutionProvider"
+    ],
+    "qdq_ms": 11.56,
+    "qdq_min": 8.463,
+    "qdq_cosine": 0.81368,
+    "qdq_max_abs": 0.4808,
+    "qdq_speedup": 1.0,
+    "qdq_providers": [
+      "CPUExecutionProvider"
+    ],
+    "dyn_ms": 141.995,
+    "dyn_min": 120.901,
+    "dyn_cosine": 0.90055,
+    "dyn_max_abs": 0.7416,
+    "dyn_speedup": 0.08,
+    "dyn_providers": [
+      "CPUExecutionProvider"
+    ]
+  },
+  {
+    "runtime": "cpu",
+    "device_id": 0,
+    "model": "PaddleCharOCR_rec",
+    "fp32_ms": 19.28,
+    "fp32_min": 9.816,
+    "fp32_providers": [
+      "CPUExecutionProvider"
+    ],
+    "qdq_ms": 10.04,
+    "qdq_min": 7.037,
+    "qdq_cosine": 0.99792,
+    "qdq_max_abs": 0.2199,
+    "qdq_speedup": 1.92,
+    "qdq_providers": [
+      "CPUExecutionProvider"
+    ],
+    "dyn_ms": 33.592,
+    "dyn_min": 30.74,
+    "dyn_cosine": 0.98572,
+    "dyn_max_abs": 0.4944,
+    "dyn_speedup": 0.57,
+    "dyn_providers": [
+      "CPUExecutionProvider"
+    ]
+  },
+  {
+    "runtime": "cpu",
+    "device_id": 0,
+    "model": "operators_det",
+    "fp32_ms": 37.263,
+    "fp32_min": 32.376,
+    "fp32_providers": [
+      "CPUExecutionProvider"
+    ],
+    "qdq_ms": 19.308,
+    "qdq_min": 16.764,
+    "qdq_cosine": 0.99994,
+    "qdq_max_abs": 18.9392,
+    "qdq_speedup": 1.93,
+    "qdq_providers": [
+      "CPUExecutionProvider"
+    ],
+    "dyn_ms": 485.307,
+    "dyn_min": 449.005,
+    "dyn_cosine": 0.99999,
+    "dyn_max_abs": 6.2314,
+    "dyn_speedup": 0.08,
+    "dyn_providers": [
+      "CPUExecutionProvider"
+    ]
+  },
+  {
+    "runtime": "cpu",
+    "device_id": 0,
+    "model": "skill_ready_cls",
+    "fp32_ms": 0.199,
+    "fp32_min": 0.172,
+    "fp32_providers": [
+      "CPUExecutionProvider"
+    ],
+    "qdq_ms": 0.235,
+    "qdq_min": 0.215,
+    "qdq_cosine": 0.99737,
+    "qdq_max_abs": 0.7072,
+    "qdq_speedup": 0.85,
+    "qdq_providers": [
+      "CPUExecutionProvider"
+    ],
+    "dyn_ms": 4.258,
+    "dyn_min": 3.629,
+    "dyn_cosine": -0.3155,
+    "dyn_max_abs": 14.8243,
+    "dyn_speedup": 0.05,
+    "dyn_providers": [
+      "CPUExecutionProvider"
+    ]
+  },
+  {
+    "runtime": "cpu",
+    "device_id": 0,
+    "model": "deploy_direction_cls",
+    "fp32_ms": 34.885,
+    "fp32_min": 32.541,
+    "fp32_providers": [
+      "CPUExecutionProvider"
+    ],
+    "qdq_ms": 9.612,
+    "qdq_min": 8.371,
+    "qdq_cosine": 0.99992,
+    "qdq_max_abs": 0.056,
+    "qdq_speedup": 3.63,
+    "qdq_providers": [
+      "CPUExecutionProvider"
+    ],
+    "dyn_ms": 636.809,
+    "dyn_min": 542.247,
+    "dyn_cosine": 0.99989,
+    "dyn_max_abs": 0.0885,
+    "dyn_speedup": 0.05,
+    "dyn_providers": [
+      "CPUExecutionProvider"
+    ]
+  },
+  {
+    "runtime": "cpu",
+    "device_id": 0,
+    "model": "BlackFlow_corridor_net",
+    "fp32_ms": 1.955,
+    "fp32_min": 1.444,
+    "fp32_providers": [
+      "CPUExecutionProvider"
+    ],
+    "qdq_ms": 1.236,
+    "qdq_min": 0.87,
+    "qdq_cosine": 1.0,
+    "qdq_max_abs": 0.2177,
+    "qdq_speedup": 1.58,
+    "qdq_providers": [
+      "CPUExecutionProvider"
+    ],
+    "dyn_ms": 27.404,
+    "dyn_min": 25.328,
+    "dyn_cosine": 1.0,
+    "dyn_max_abs": 0.0542,
+    "dyn_speedup": 0.07,
+    "dyn_providers": [
+      "CPUExecutionProvider"
+    ]
+  }
+]
