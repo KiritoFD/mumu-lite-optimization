@@ -35,3 +35,22 @@
 3. **Radeon 610M 太慢，不适合作为 OCR/推理加速设备**：FP32 下 det 164 ms、operators_det 52 ms，均远慢于 4070；QDQ 在 610M 上进一步恶化（det 1125 ms），部分模型回退 CPU。
 4. **精度风险**：QDQ 在校准样本上 det 余弦仅 0.29–0.32、rec 0.81，PaddleOCR 输出漂移明显（校准数据有限也是原因之一）；operators_det/deploy/BlackFlow 余弦接近 1，但速度仍不如 4070 FP32。
 5. 建议：**保持 MAA 原版 FP32 模型，直接启用 `gpu_ocr = "directml:0"`（RTX 4070）**；不要用 QDQ/动态 INT8 替换 `resource/` 模型，也不要用 610M 跑 OCR。
+
+## 显存占用（Windows GPU Process Memory 计数器，DirectML）
+
+| 配置 | 全部 7 个模型累计 Dedicated | Shared | 说明 |
+|---|---:|---:|---|
+| RTX 4070 FP32 | **449.8 MB** | 94.6 MB | 首次 DML session 约含 200 MB 运行时开销；OCR 三件套(det+rec+CharOCR)约 303 MB D + 50 MB S |
+| RTX 4070 QDQ INT8 | 330.1 MB | 66.0 MB | 省约 120 MB D / 28 MB S，但慢 1.5–3× 且 2 个模型回退 CPU |
+| Radeon 610M FP32 | 159.0 MB | 271.0 MB | iGPU 使用共享系统内存，总占用约 430 MB，但速度远慢于 4070 |
+
+单模型增量（4070 FP32）：det 238.6 MB（含运行时）、rec +39.8 MB、CharOCR +24.4 MB、operators_det +91.6 MB、skill_ready +11.4 MB、deploy_direction +34.3 MB、BlackFlow +9.7 MB。
+MAA 按需懒加载：只跑主界面 OCR 时约 280–300 MB 显存；进入战斗后才加载 operators_det 等，全部加载约 450 MB D + 95 MB S。对 8 GB RTX 4070 来说占比很小；若显存紧张可改回 CPU OCR（0 显存，但 OCR 慢约 1.9×）。
+
+## BF16 / FP16 测试（2026-12-28）
+
+- **BF16**：将 7 个模型权重/激活转为 BF16（Cast 保持 FP32 IO）。ORT CPU 与 DirectML 均拒绝：
+  - opset 17 下报 `Type 'tensor(bfloat16)' of input parameter of operator Conv is invalid`（ONNX Conv 到 opset 22 才允许 BF16）；
+  - 升级到 opset 22 后：CPU 报 `Could not find an implementation for Conv(22)`；DirectML 报 `Provider type for Conv node ... is not set`。
+  - 结论：**MAA 所用 onnxruntime_maa（DirectML/CPU）不支持 BF16 Conv，BF16 不可用**。
+- **FP16**（作为对比，DML device 0，FP16 模型权重减半）：det 15.29→11.87 ms（1.29×，余弦 0.9998）、operators_det 4.99→4.27 ms（1.17×）、PaddleCharOCR 7.49→7.32 ms；但 PaddleOCR rec 7.11→18.48 ms（0.38×）、deploy_direction 2.55→53.02 ms（0.05×）、BlackFlow 1.39→2.08 ms。结果不一致且 rec 明显变慢，**不建议替换**。

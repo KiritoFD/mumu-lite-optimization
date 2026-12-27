@@ -1,0 +1,153 @@
+{
+  "runtime": "dml",
+  "device_id": 0,
+  "variant": "qdq",
+  "pid": 28016,
+  "baseline": {},
+  "final": {
+    "luid_0x00000000_0x00011720": {
+      "D": 330.1,
+      "S": 66.0
+    }
+  },
+  "rows": [
+    {
+      "model": "PaddleOCR_det",
+      "variant": "qdq",
+      "runtime": "dml",
+      "device_id": 0,
+      "path": "G:\\MuMuLite\\work\\quant_qdq\\PaddleOCR_det_qdq_int8.onnx",
+      "mem_after": {
+        "luid_0x00000000_0x00011720": {
+          "D": 213.2,
+          "S": 40.0
+        }
+      },
+      "providers": [
+        "DmlExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "delta_D_luid_0x00000000_0x00011720": 213.2,
+      "delta_S_luid_0x00000000_0x00011720": 40.0,
+      "ok": true
+    },
+    {
+      "model": "PaddleOCR_rec",
+      "variant": "qdq",
+      "runtime": "dml",
+      "device_id": 0,
+      "path": "G:\\MuMuLite\\work\\quant_qdq\\PaddleOCR_rec_qdq_int8.onnx",
+      "mem_after": {
+        "luid_0x00000000_0x00011720": {
+          "D": 242.3,
+          "S": 46.3
+        }
+      },
+      "providers": [
+        "DmlExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "delta_D_luid_0x00000000_0x00011720": 242.3,
+      "delta_S_luid_0x00000000_0x00011720": 46.3,
+      "ok": true
+    },
+    {
+      "model": "PaddleCharOCR_rec",
+      "variant": "qdq",
+      "runtime": "dml",
+      "device_id": 0,
+      "path": "G:\\MuMuLite\\work\\quant_qdq\\PaddleCharOCR_rec_qdq_int8.onnx",
+      "mem_after": {
+        "luid_0x00000000_0x00011720": {
+          "D": 242.3,
+          "S": 46.3
+        }
+      },
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "delta_D_luid_0x00000000_0x00011720": 242.3,
+      "delta_S_luid_0x00000000_0x00011720": 46.3,
+      "ok": true
+    },
+    {
+      "model": "operators_det",
+      "variant": "qdq",
+      "runtime": "dml",
+      "device_id": 0,
+      "path": "G:\\MuMuLite\\work\\quant_qdq\\operators_det_qdq_int8.onnx",
+      "mem_after": {
+        "luid_0x00000000_0x00011720": {
+          "D": 318.2,
+          "S": 61.9
+        }
+      },
+      "providers": [
+        "DmlExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "delta_D_luid_0x00000000_0x00011720": 318.2,
+      "delta_S_luid_0x00000000_0x00011720": 61.9,
+      "ok": true
+    },
+    {
+      "model": "skill_ready_cls",
+      "variant": "qdq",
+      "runtime": "dml",
+      "device_id": 0,
+      "path": "G:\\MuMuLite\\work\\quant_qdq\\skill_ready_cls_qdq_int8.onnx",
+      "mem_after": {
+        "luid_0x00000000_0x00011720": {
+          "D": 322.6,
+          "S": 64.0
+        }
+      },
+      "providers": [
+        "DmlExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "delta_D_luid_0x00000000_0x00011720": 322.6,
+      "delta_S_luid_0x00000000_0x00011720": 64.0,
+      "ok": true
+    },
+    {
+      "model": "deploy_direction_cls",
+      "variant": "qdq",
+      "runtime": "dml",
+      "device_id": 0,
+      "path": "G:\\MuMuLite\\work\\quant_qdq\\deploy_direction_cls_qdq_int8.onnx",
+      "mem_after": {
+        "luid_0x00000000_0x00011720": {
+          "D": 322.6,
+          "S": 64.0
+        }
+      },
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "delta_D_luid_0x00000000_0x00011720": 322.6,
+      "delta_S_luid_0x00000000_0x00011720": 64.0,
+      "ok": true
+    },
+    {
+      "model": "BlackFlow_corridor_net",
+      "variant": "qdq",
+      "runtime": "dml",
+      "device_id": 0,
+      "path": "G:\\MuMuLite\\work\\quant_qdq\\BlackFlow_corridor_net_qdq_int8.onnx",
+      "mem_after": {
+        "luid_0x00000000_0x00011720": {
+          "D": 330.1,
+          "S": 66.0
+        }
+      },
+      "providers": [
+        "DmlExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "delta_D_luid_0x00000000_0x00011720": 330.1,
+      "delta_S_luid_0x00000000_0x00011720": 66.0,
+      "ok": true
+    }
+  ]
+}

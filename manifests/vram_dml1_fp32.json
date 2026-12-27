@@ -1,0 +1,155 @@
+{
+  "runtime": "dml",
+  "device_id": 1,
+  "variant": "fp32",
+  "pid": 34652,
+  "baseline": {},
+  "final": {
+    "luid_0x00000000_0x000189eb": {
+      "D": 159.0,
+      "S": 271.0
+    }
+  },
+  "rows": [
+    {
+      "model": "PaddleOCR_det",
+      "variant": "fp32",
+      "runtime": "dml",
+      "device_id": 1,
+      "path": "G:\\MuMuLite\\maa\\data\\resource\\PaddleOCR\\det\\inference.onnx",
+      "mem_after": {
+        "luid_0x00000000_0x000189eb": {
+          "D": 113.3,
+          "S": 74.3
+        }
+      },
+      "providers": [
+        "DmlExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "delta_D_luid_0x00000000_0x000189eb": 113.3,
+      "delta_S_luid_0x00000000_0x000189eb": 74.3,
+      "ok": true
+    },
+    {
+      "model": "PaddleOCR_rec",
+      "variant": "fp32",
+      "runtime": "dml",
+      "device_id": 1,
+      "path": "G:\\MuMuLite\\maa\\data\\resource\\PaddleOCR\\rec\\inference.onnx",
+      "mem_after": {
+        "luid_0x00000000_0x000189eb": {
+          "D": 142.9,
+          "S": 98.3
+        }
+      },
+      "providers": [
+        "DmlExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "delta_D_luid_0x00000000_0x000189eb": 142.9,
+      "delta_S_luid_0x00000000_0x000189eb": 98.3,
+      "ok": true
+    },
+    {
+      "model": "PaddleCharOCR_rec",
+      "variant": "fp32",
+      "runtime": "dml",
+      "device_id": 1,
+      "path": "G:\\MuMuLite\\maa\\data\\resource\\PaddleCharOCR\\rec\\inference.onnx",
+      "mem_after": {
+        "luid_0x00000000_0x000189eb": {
+          "D": 154.9,
+          "S": 115.3
+        }
+      },
+      "providers": [
+        "DmlExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "delta_D_luid_0x00000000_0x000189eb": 154.9,
+      "delta_S_luid_0x00000000_0x000189eb": 115.3,
+      "ok": true
+    },
+    {
+      "model": "operators_det",
+      "variant": "fp32",
+      "runtime": "dml",
+      "device_id": 1,
+      "path": "G:\\MuMuLite\\maa\\data\\resource\\onnx\\operators_det.onnx",
+      "mem_after": {
+        "luid_0x00000000_0x000189eb": {
+          "D": 155.2,
+          "S": 188.3
+        }
+      },
+      "providers": [
+        "DmlExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "delta_D_luid_0x00000000_0x000189eb": 155.2,
+      "delta_S_luid_0x00000000_0x000189eb": 188.3,
+      "ok": true
+    },
+    {
+      "model": "skill_ready_cls",
+      "variant": "fp32",
+      "runtime": "dml",
+      "device_id": 1,
+      "path": "G:\\MuMuLite\\maa\\data\\resource\\onnx\\skill_ready_cls.onnx",
+      "mem_after": {
+        "luid_0x00000000_0x000189eb": {
+          "D": 158.1,
+          "S": 203.0
+        }
+      },
+      "providers": [
+        "DmlExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "delta_D_luid_0x00000000_0x000189eb": 158.1,
+      "delta_S_luid_0x00000000_0x000189eb": 203.0,
+      "ok": true
+    },
+    {
+      "model": "deploy_direction_cls",
+      "variant": "fp32",
+      "runtime": "dml",
+      "device_id": 1,
+      "path": "G:\\MuMuLite\\maa\\data\\resource\\onnx\\deploy_direction_cls.onnx",
+      "mem_after": {
+        "luid_0x00000000_0x000189eb": {
+          "D": 158.1,
+          "S": 261.0
+        }
+      },
+      "providers": [
+        "DmlExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "delta_D_luid_0x00000000_0x000189eb": 158.1,
+      "delta_S_luid_0x00000000_0x000189eb": 261.0,
+      "ok": true
+    },
+    {
+      "model": "BlackFlow_corridor_net",
+      "variant": "fp32",
+      "runtime": "dml",
+      "device_id": 1,
+      "path": "G:\\MuMuLite\\maa\\data\\resource\\onnx\\BlackFlow_corridor_net.onnx",
+      "mem_after": {
+        "luid_0x00000000_0x000189eb": {
+          "D": 159.0,
+          "S": 271.0
+        }
+      },
+      "providers": [
+        "DmlExecutionProvider",
+        "CPUExecutionProvider"
+      ],
+      "delta_D_luid_0x00000000_0x000189eb": 159.0,
+      "delta_S_luid_0x00000000_0x000189eb": 271.0,
+      "ok": true
+    }
+  ]
+}
